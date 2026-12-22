@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2B3D30">
+<title>Seller questionnaire</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--forest:#2B3D30;--deep:#1C2A22;--paper:#F6F1EA;--paper-2:#EFE8DE;--ink:#1C1C1C;--soft:#5F5F58;--line:rgba(43,61,48,.2);--red:#9b3a32;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);min-height:100vh}
+aside{position:sticky;top:0;height:100vh;background:url(photos/house.jpg) center/cover var(--deep);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,4vw,60px)}
+h1,h2,.done h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,4.4vw,4.2rem);line-height:1}
+aside p{max-width:42ch;margin:16px 0 28px}
+.team{display:flex;flex-wrap:wrap;gap:14px 28px}.who{display:flex;gap:12px;align-items:center;line-height:1.3;font-size:.88rem}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 12%}.who b{display:block;font:400 1.3rem/1.1 var(--serif)}.who a{color:inherit;display:inline-block;padding:4px 0}
+main{padding:28px clamp(20px,4.5vw,72px) 60px;max-width:760px;width:100%}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}
+.bar p{margin:0;font-size:.9rem;color:var(--soft)}
+button{font:500 1rem var(--sans);cursor:pointer;min-height:44px}
+.lang{background:none;border:0;color:var(--forest);text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+.steps{height:3px;background:var(--line);margin-bottom:34px}.steps i{display:block;height:100%;background:var(--forest);transition:width .3s}
+h2{font-size:clamp(2.1rem,3.4vw,2.9rem);line-height:1.05;color:var(--forest);margin-bottom:28px;outline:0}
+.f{border:0;padding:0;margin:0 0 30px}.f>label,.f>legend{display:block;font-weight:600;padding:0;margin-bottom:8px}
+.f small{display:block;font-size:.875rem;color:var(--soft);margin:-4px 0 8px}
+.f em{font-style:normal;font-weight:400;color:var(--soft);font-size:.875rem;margin-left:6px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:16px/1.5 var(--sans);color:var(--ink);background:#fff;border:1px solid rgba(43,61,48,.45);border-radius:10px;padding:12px 14px}
+textarea{min-height:104px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:48px;padding:9px 18px;border:1px solid rgba(43,61,48,.45);border-radius:22px;line-height:1.3;transition:background .15s}
+.opts label:hover span{background:var(--paper-2)}.opts input:checked+span{background:var(--forest);border-color:var(--forest);color:var(--paper)}
+:focus-visible,.opts input:focus-visible+span{outline:3px solid #7d9170;outline-offset:2px}
+.err{color:var(--red);font-size:.9rem;margin:6px 0 0}.bad input{border-color:var(--red)}
+.nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}.go,.back{border-radius:99px;padding:13px 30px;border:1px solid var(--forest)}
+.go{background:var(--forest);color:var(--paper)}.go:hover{background:var(--deep)}.go:disabled{opacity:.6;cursor:default}.back{background:none;color:var(--forest)}
+.note{font-size:.875rem;color:var(--soft);margin-top:22px}.box{border:1px solid var(--red);border-radius:10px;padding:14px 18px;margin-top:22px;color:var(--red)}
+.pv{background:var(--paper-2);border-radius:10px;padding:14px 18px;margin:0 0 28px;font-size:.95rem}
+.hp{position:absolute;left:-9999px}.legal{border-top:1px solid var(--line);margin-top:48px;padding-top:18px;font-size:.84rem;color:var(--soft)}
+dl{margin:28px 0 0}dt{font-size:.875rem;color:var(--soft);margin-top:12px}dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:860px){.wrap{display:block}aside{position:relative;height:auto;min-height:56vh;padding:24px 20px}body.moved aside{display:none}main{padding:22px 20px 50px;margin:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="wrap"><aside><h1 id="h"></h1><p id="sub"></p><div class="team" id="team"></div></aside>
+<main><div class="bar"><p id="count" aria-live="polite"></p><button class="lang" id="lang" type="button"></button></div><div class="steps"><i id="fill"></i></div><div id="view"></div><p class="legal" id="legal"></p></main></div>
+<noscript>Please turn on JavaScript to use this form.</noscript>
+<script>{
+const D={"kind": "seller", "form": "mwlbwlvw", "team": [{"first": "Sergio", "photo": "sergio.jpg", "name": "Sergio Armenta", "phone": "(801) 668-7447", "tel": "+18016687447", "email": "sergio.armenta@theperry.group"}, {"first": "Kyle", "photo": "kyle.jpg", "name": "Kyle Hartman", "phone": "(801) 380-5112", "tel": "+18013805112", "email": "kyle.hartman@theperry.group"}], "broker": "The Perry Group | Real Broker, LLC", "h": ["Tell us about the home you are selling", "Cuéntenos sobre la casa que vende"], "sub": ["About five minutes. Skip anything you are not sure about and we will go over it together.", "Unos cinco minutos. Deje en blanco lo que no sepa y lo revisamos juntos."], "title": ["Seller questionnaire", "Cuestionario para vendedores"], "steps": [["About you", "Sobre usted", [{"key": "name", "type": "text", "en": "Your full name", "es": "Su nombre completo", "opts": null, "req": true, "hint": null, "auto": "name"}, {"key": "phone", "type": "tel", "en": "Mobile phone", "es": "Teléfono celular", "opts": null, "req": true, "hint": null, "auto": "tel"}, {"key": "email", "type": "email", "en": "Email", "es": "Correo electrónico", "opts": null, "req": false, "hint": null, "auto": "email"}, {"key": "Best way to reach", "type": "one", "en": "Best way to reach you", "es": "¿Cómo prefiere que le contactemos?", "opts": [["Text", "Mensaje de texto"], ["Call", "Llamada"], ["Email", "Correo electrónico"]], "req": false, "hint": null, "auto": null}, {"key": "Best time", "type": "many", "en": "Best time of day", "es": "Mejor hora del día", "opts": [["Morning", "Mañana"], ["Afternoon", "Tarde"], ["Evening", "Noche"]], "req": false, "hint": null, "auto": null}, {"key": "Preferred language", "type": "one", "en": "Which language do you prefer?", "es": "¿Qué idioma prefiere?", "opts": [["English", "Inglés"], ["Spanish", "Español"], ["Either one", "Cualquiera de los dos"]], "req": false, "hint": null, "auto": null}, {"key": "Other owners", "type": "text", "en": "Is anyone else on the title?", "es": "¿Hay alguien más en el título de propiedad?", "opts": null, "req": false, "hint": ["Names of other owners, or a trust", "Nombres de otros dueños, o un fideicomiso"], "auto": null}]], ["Your home", "Su casa", [{"key": "Property address", "type": "text", "en": "Property address", "es": "Dirección de la propiedad", "opts": null, "req": true, "hint": null, "auto": "street-address"}, {"key": "Property type", "type": "one", "en": "What kind of home is it?", "es": "¿Qué tipo de propiedad es?", "opts": [["House", "Casa"], ["Townhome", "Townhome"], ["Condo", "Condominio"], ["Multi-family", "Multifamiliar"], ["Land", "Terreno"], ["Other", "Otro"]], "req": false, "hint": null, "auto": null}, {"key": "Bedrooms", "type": "one", "en": "Bedrooms", "es": "Recámaras", "opts": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6+", "6+"]], "req": false, "hint": null, "auto": null}, {"key": "Bathrooms", "type": "one", "en": "Bathrooms", "es": "Baños", "opts": [["1", "1"], ["2", "2"], ["3", "3"], ["4+", "4+"]], "req": false, "hint": null, "auto": null}, {"key": "Size and year built", "type": "text", "en": "Square feet and year built, if you know them", "es": "Pies cuadrados y año de construcción, si los sabe", "opts": null, "req": false, "hint": null, "auto": null}, {"key": "Occupancy", "type": "one", "en": "Who lives there now?", "es": "¿Quién vive ahí ahora?", "opts": [["I do", "Yo"], ["A tenant", "Un inquilino"], ["It is vacant", "Está vacía"], ["Someone else", "Otra persona"]], "req": false, "hint": null, "auto": null}, {"key": "HOA", "type": "one", "en": "Is there an HOA?", "es": "¿Tiene HOA (asociación de vecinos)?", "opts": [["Yes", "Sí"], ["No", "No"], ["Not sure", "No sé"]], "req": false, "hint": null, "auto": null}]], ["Its condition", "Su estado", [{"key": "Overall condition", "type": "one", "en": "How would you describe it?", "es": "¿Cómo la describiría?", "opts": [["Move-in ready", "Lista para mudarse"], ["Needs small touch-ups", "Necesita detalles pequeños"], ["Needs repairs", "Necesita reparaciones"], ["Needs major work", "Necesita mucho trabajo"]], "req": false, "hint": null, "auto": null}, {"key": "Updates made", "type": "area", "en": "What have you updated, and about when?", "es": "¿Qué ha renovado y más o menos cuándo?", "opts": null, "req": false, "hint": null, "auto": null}, {"key": "Age of major systems", "type": "area", "en": "How old are the roof, furnace, AC and water heater?", "es": "¿Qué edad tienen el techo, la calefacción, el aire acondicionado y el calentador de agua?", "opts": null, "req": false, "hint": ["Your best guess is fine", "Un aproximado está bien"], "auto": null}, {"key": "Known problems", "type": "area", "en": "Is there anything that needs attention?", "es": "¿Hay algo que necesite atención?", "opts": null, "req": false, "hint": ["This does not replace the seller disclosure form you will complete later", "Esto no reemplaza el formulario de divulgación del vendedor que llenará después"], "auto": null}, {"key": "Solar panels", "type": "one", "en": "Does it have solar panels?", "es": "¿Tiene paneles solares?", "opts": [["No", "No"], ["Yes, paid off", "Sí, ya pagados"], ["Yes, with a loan or lease", "Sí, con préstamo o arrendamiento"]], "req": false, "hint": null, "auto": null}, {"key": "Items not included", "type": "text", "en": "Is there anything attached that you want to take with you?", "es": "¿Hay algo instalado que quiera llevarse?", "opts": null, "req": false, "hint": null, "auto": null}]], ["Your plans", "Sus planes", [{"key": "Sale timing", "type": "one", "en": "When would you like to sell?", "es": "¿Cuándo le gustaría vender?", "opts": [["As soon as possible", "Lo antes posible"], ["1 to 3 months", "De 1 a 3 meses"], ["3 to 6 months", "De 3 a 6 meses"], ["6 to 12 months", "De 6 a 12 meses"], ["Just exploring", "Solo estoy explorando"]], "req": false, "hint": null, "auto": null}, {"key": "Reason for selling", "type": "text", "en": "Why are you selling?", "es": "¿Por qué quiere vender?", "opts": null, "req": false, "hint": null, "auto": null}, {"key": "Price in mind", "type": "text", "en": "Do you have a price in mind?", "es": "¿Tiene un precio en mente?", "opts": null, "req": false, "hint": null, "auto": null}, {"key": "Owed on the home", "type": "many", "en": "Is anything owed on the home?", "es": "¿Se debe algo sobre la casa?", "opts": [["Mortgage", "Hipoteca"], ["Second loan or HELOC", "Segundo préstamo o HELOC"], ["Solar loan", "Préstamo de paneles solares"], ["Tax or other lien", "Gravamen fiscal u otro"], ["Nothing", "Nada"], ["Prefer to talk about it", "Prefiero platicarlo"]], "req": false, "hint": null, "auto": null}, {"key": "Approximate balance owed", "type": "text", "en": "About how much is owed in total?", "es": "¿Cuánto se debe en total, aproximadamente?", "opts": null, "req": false, "hint": ["Optional. It helps us estimate what you would walk away with", "Opcional. Nos ayuda a calcular cuánto le quedaría"], "auto": null}, {"key": "Buying next home", "type": "one", "en": "Will you also be buying a home?", "es": "¿También va a comprar casa?", "opts": [["Yes, in Utah", "Sí, en Utah"], ["Yes, somewhere else", "Sí, en otro lugar"], ["No", "No"], ["Not sure", "No sé"]], "req": false, "hint": null, "auto": null}, {"key": "Working with another agent", "type": "one", "en": "Is the home listed with another agent?", "es": "¿La casa está listada con otro agente?", "opts": [["No", "No"], ["Yes, and I signed an agreement", "Sí, y firmé un acuerdo"], ["Yes, but nothing is signed", "Sí, pero no he firmado nada"]], "req": false, "hint": null, "auto": null}]], ["Last things", "Para terminar", [{"key": "Top priorities", "type": "many", "en": "What matters most to you in this sale?", "es": "¿Qué es lo más importante para usted en esta venta?", "opts": [["Highest price", "El mejor precio"], ["Fast sale", "Una venta rápida"], ["Fewer showings", "Pocas visitas"], ["Flexible move date", "Fecha de mudanza flexible"], ["Certainty it will close", "Seguridad de que se cierre"]], "req": false, "hint": null, "auto": null}, {"key": "Showing limits", "type": "text", "en": "Is there anything we should plan around for showings?", "es": "¿Hay algo que debamos considerar para las visitas?", "opts": null, "req": false, "hint": ["Pets, work schedules, tenants", "Mascotas, horarios de trabajo, inquilinos"], "auto": null}, {"key": "Questions or worries", "type": "area", "en": "What questions or worries do you have about selling?", "es": "¿Qué dudas o preocupaciones tiene sobre la venta?", "opts": null, "req": false, "hint": null, "auto": null}, {"key": "Heard about us", "type": "text", "en": "How did you hear about us?", "es": "¿Cómo supo de nosotros?", "opts": null, "req": false, "hint": null, "auto": null}]]]};
+const T={en:{step:(a,b)=>`Step ${a} of ${b}`,other:'Español',next:'Continue',back:'Back',send:'Send my answers',sending:'Sending…',req:'Required',must:'Please fill this in.',mail:'Please check this email address.',tel:'Please enter a phone number with at least 10 digits.',any:'Choose any that fit',
+ note:'By sending this, you agree that we may call, text or email you about your plans. Please do not include your Social Security number or bank account numbers.',
+ fail:p=>`Your answers did not go through, and they are still here. Please try again, or text Sergio at ${p}.`,
+ thanks:n=>`Thank you${n?', '+n:''}`,after:'We have your answers and will be in touch soon. If you need us sooner, call or text us.',
+ pv:'This is a preview, so nothing was sent. These are the answers Sergio would get.',legal:'This questionnaire is not a contract and does not make us your agents.'},
+es:{step:(a,b)=>`Paso ${a} de ${b}`,other:'English',next:'Continuar',back:'Atrás',send:'Enviar mis respuestas',sending:'Enviando…',req:'Obligatorio',must:'Por favor llene este campo.',mail:'Por favor revise este correo electrónico.',tel:'Por favor escriba un teléfono de al menos 10 dígitos.',any:'Elija todas las que apliquen',
+ note:'Al enviar, acepta que podemos llamarle o mandarle mensajes de texto o correos sobre sus planes. Por favor no incluya su número de Seguro Social ni números de cuentas bancarias.',
+ fail:p=>`Sus respuestas no se enviaron, pero siguen aquí. Intente de nuevo o mande un mensaje a Sergio al ${p}.`,
+ thanks:n=>`Gracias${n?', '+n:''}`,after:'Ya tenemos sus respuestas y pronto le contactaremos. Si nos necesita antes, llámenos o mándenos un mensaje.',
+ pv:'Esta es una vista previa y no se envió nada. Estas son las respuestas que recibiría Sergio.',legal:'Este cuestionario no es un contrato y no nos convierte en sus agentes.'}};
+const $=i=>document.getElementById(i),KEY='questionnaire-'+D.kind;
+let S={step:0,a:{},lang:location.hash==='#es'?'es':'en'},done=false;
+try{const o=JSON.parse(sessionStorage.getItem(KEY));if(o&&o.a){S={...S,a:o.a,step:Math.min(o.step|0,D.steps.length-1)};if(!location.hash)S.lang=o.lang==='es'?'es':'en'}}catch{}
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const L=()=>S.lang==='es'?1:0,t=()=>T[S.lang];
+const el=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props))k in e&&k!=='list'?e[k]=v:e.setAttribute(k,v);e.append(...kids.filter(k=>k!=null));return e};
+function field(q,n){
+ const id='q'+S.step+'-'+n,hint=q.hint&&q.hint[L()],label=q[S.lang],mark=q.req?el('em',{},t().req):null;
+ let box;
+ if(q.type==='one'||q.type==='many'){
+  const opts=el('div',{className:'opts'});
+  q.opts.forEach((o,i)=>{const cur=S.a[q.key],inp=el('input',{type:q.type==='one'?'radio':'checkbox',name:id,id:id+'-'+i,value:o[0],checked:q.type==='one'?cur===o[0]:(cur||[]).includes(o[0])});
+   inp.addEventListener('change',()=>{S.a[q.key]=q.type==='one'?o[0]:[...opts.querySelectorAll('input:checked')].map(x=>x.value);save()});
+   if(q.type==='one')inp.addEventListener('click',()=>{if(inp.dataset.was==='1'){inp.checked=false;delete S.a[q.key];save()}opts.querySelectorAll('input').forEach(x=>x.dataset.was=x.checked?'1':'')});
+   if(inp.checked)inp.dataset.was='1';
+   opts.append(el('label',{},inp,el('span',{},o[L()])))});
+  box=el('fieldset',{className:'f'},el('legend',{},label,q.type==='many'?el('em',{},t().any):null),hint?el('small',{},hint):null,opts);
+ }else{
+  const inp=el(q.type==='area'?'textarea':'input',{id,name:id});if(q.type!=='area')inp.type=q.type;
+  inp.value=S.a[q.key]||'';inp.maxLength=q.type==='area'?2000:200;if(q.auto)inp.setAttribute('autocomplete',q.auto);if(q.req)inp.setAttribute('aria-required','true');
+  if(hint)inp.setAttribute('aria-describedby',id+'-h');
+  inp.addEventListener('input',()=>{S.a[q.key]=inp.value;save();const f=inp.closest('.f');if(f.classList.contains('bad')){f.classList.remove('bad');f.querySelector('.err')?.remove();inp.removeAttribute('aria-invalid')}});
+  box=el('div',{className:'f'},el('label',{htmlFor:id},label,mark),hint?el('small',{id:id+'-h'},hint):null,inp);
+ }
+ return box}
+function check(){
+ let first;
+ D.steps[S.step][2].forEach((q,n)=>{const v=(typeof S.a[q.key]==='string'?S.a[q.key]:'').trim(),inp=$('q'+S.step+'-'+n);if(!inp||!/^(text|tel|email|area)$/.test(q.type))return;
+  const m=q.req&&!v?t().must:q.type==='email'&&v&&!/^\S+@\S+\.\S+$/.test(v)?t().mail:q.type==='tel'&&v.replace(/\D/g,'').length<10?t().tel:'';
+  const f=inp.closest('.f');f.querySelector('.err')?.remove();f.classList.toggle('bad',!!m);
+  if(m){const e=el('p',{className:'err',id:inp.id+'-e'},m);f.append(e);inp.setAttribute('aria-invalid','true');inp.setAttribute('aria-describedby',e.id);first=first||inp}});
+ first?.focus();return !first}
+// What Sergio receives: English labels and choices in question order, whatever language the client used.
+function answers(){const out=[];for(const s of D.steps)for(const q of s[2]){let v=S.a[q.key];if(Array.isArray(v))v=v.join(', ');v=(v||'').trim();if(v)out.push([q.key,v])}
+ out.push(['Form language',S.lang==='es'?'Spanish':'English']);return out}
+async function send(btn){
+ const rows=answers(),hp=$('website')?.value;
+ if(!D.form){finish(rows);return}
+ btn.disabled=true;btn.textContent=t().sending;$('fail')?.remove();
+ try{const fd=new FormData();fd.append('subject',`${D.title[0]}: ${S.a.name.trim()}`);rows.forEach(([k,v])=>fd.append(k,v));if(hp)fd.append('_gotcha',hp);
+  const r=await fetch('https://formspree.io/f/'+D.form,{method:'POST',body:fd,headers:{Accept:'application/json'}});
+  if(!r.ok)throw new Error(r.status);finish()}
+ catch{btn.disabled=false;btn.textContent=t().send;btn.closest('form').append(el('p',{className:'box',id:'fail',role:'alert'},t().fail(D.team[0].phone)))}}
+function finish(rows){done=rows||true;try{sessionStorage.removeItem(KEY)}catch{}draw(true)}
+function draw(focus){
+ const u=t(),n=D.steps.length;document.documentElement.lang=S.lang;document.title=D.title[L()];
+ $('h').textContent=D.h[L()];$('sub').textContent=D.sub[L()];$('lang').textContent=u.other;$('lang').lang=S.lang==='es'?'en':'es';
+ $('legal').textContent=`${D.broker}. ${u.legal}`;
+ $('team').replaceChildren(...D.team.map(p=>el('div',{className:'who'},el('img',{src:'photos/'+p.photo,alt:''}),el('div',{},el('b',{},p.name),el('a',{href:'tel:'+p.tel},p.phone)))));
+ $('count').textContent=done?'':u.step(S.step+1,n);$('fill').style.width=(done?100:(S.step+1)/n*100)+'%';
+ document.body.classList.toggle('moved',S.step>0);
+ const v=$('view');
+ if(done){v.replaceChildren(el('div',{className:'done'},el('h2',{tabIndex:-1},u.thanks((S.a.name||'').trim().split(/\s+/)[0])),Array.isArray(done)?el('p',{className:'pv'},u.pv):el('p',{},u.after),
+   Array.isArray(done)?el('dl',{},...done.flatMap(([k,x])=>[el('dt',{},k[0].toUpperCase()+k.slice(1)),el('dd',{},x)])):null))}
+ else{const s=D.steps[S.step],last=S.step===n-1,go=el('button',{className:'go',type:'submit'},last?u.send:u.next);
+  const f=el('form',{noValidate:true},el('h2',{tabIndex:-1},s[L()]),...s[2].map(field));
+  if(last){const h=el('input',{type:'text',id:'website',tabIndex:-1});h.setAttribute('autocomplete','off');f.append(el('div',{className:'hp','aria-hidden':'true'},el('label',{htmlFor:'website'},'Website'),h))}
+  const nav=el('div',{className:'nav'});
+  if(S.step){const b=el('button',{className:'back',type:'button'},u.back);b.addEventListener('click',()=>{S.step--;save();draw(true)});nav.append(b)}
+  nav.append(go);f.append(nav);if(last)f.append(el('p',{className:'note'},u.note));
+  f.addEventListener('submit',e=>{e.preventDefault();if(go.disabled||!check())return;if(last)send(go);else{S.step++;save();draw(true)}});
+  v.replaceChildren(f)}
+ if(focus){scrollTo(0,0);v.querySelector('h2').focus({preventScroll:true})}}
+const setLang=l=>{S.lang=l;save();draw()};
+$('lang').addEventListener('click',()=>{const l=S.lang==='es'?'en':'es';try{history.replaceState(null,'','#'+l)}catch{}setLang(l)});
+addEventListener('hashchange',()=>{const l=location.hash.slice(1);if((l==='es'||l==='en')&&l!==S.lang)setLang(l)});
+draw()}
+</script></body></html>
