@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2B3D30">
+<title>Home buying guide</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"><style>:root{--forest:#2B3D30;--forest-2:#344A39;--deep:#1C2A22;--paper:#F6F1EA;--paper-2:#EFE8DE;--ink:#1C1C1C;--soft:#6B6B64;--sage:#99A189;--line:rgba(43,61,48,.16);
+--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--edge:clamp(22px,4.4vw,72px);}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--deep);}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;}
+a{color:var(--forest);}
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:22px var(--edge);pointer-events:none;}
+.top > *{pointer-events:auto;}
+.brand{color:#F6F1EA;text-decoration:none;font-family:"Times New Roman",Times,serif;font-size:1.05rem;letter-spacing:.01em;display:flex;align-items:center;gap:14px;}
+.brand small{font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8;border-left:1px solid rgba(246,241,234,.45);padding-left:14px;}
+.menu-btn{background:none;border:0;color:var(--ink);font:500 .85rem var(--sans);cursor:pointer;display:flex;align-items:center;gap:12px;padding:6px 0;}
+.menu-btn i{display:block;width:22px;height:1px;background:currentColor;box-shadow:0 5px 0 currentColor;}
+/* slides */
+.deck{position:fixed;inset:0;}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);opacity:0;visibility:hidden;z-index:1;}
+.slide.on{opacity:1;visibility:visible;z-index:2;}
+.slide.leave{opacity:0;visibility:visible;z-index:3;transition:opacity .85s ease;}
+.photo{position:relative;overflow:hidden;background:var(--deep);}
+.bg{position:absolute;inset:0;background:var(--img) center/cover no-repeat;transform:scale(1.06);will-change:transform;}
+.slide.on .bg{transform:scale(1);transition:transform 1.6s cubic-bezier(.16,.8,.24,1);}
+.slide.leave .bg{transform:scale(1.14);transition:transform 1s cubic-bezier(.55,0,.8,.2);}
+.clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transform-origin:50% 55%;transform:scale(1);transition:opacity .2s;pointer-events:none;}
+.clip.noz.play{transform:none;}
+.clip.play{opacity:1;transform:scale(1.7);transition:opacity .2s,transform 3.4s cubic-bezier(.45,0,.2,1);}
+.photo .scrim,.photo .photo-text{z-index:2;}
+
+body.back .slide.leave .bg{transform:scale(.95);}
+.photo-text{transition:opacity .7s ease .45s,transform .9s cubic-bezier(.2,.7,.2,1) .45s;}
+.slide:not(.on) .photo-text{opacity:0;transform:translateY(26px);transition:opacity .3s,transform .3s;}
+.paper-in{transition:opacity .7s ease .55s,transform .9s cubic-bezier(.2,.7,.2,1) .55s;}
+.slide:not(.on) .paper-in{opacity:0;transform:translateY(30px);transition:opacity .3s,transform .3s;}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,22,.5) 0%,rgba(20,28,22,.25) 35%,rgba(20,28,22,.62) 65%,rgba(20,28,22,.9) 100%);}
+.photo-text{position:absolute;left:var(--edge);right:var(--edge);bottom:110px;color:#F6F1EA;}
+.chap{display:inline-block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(246,241,234,.5);border-radius:99px;padding:7px 14px;margin-bottom:22px;}
+.num{display:block;font-family:var(--serif);font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1;margin-bottom:10px;opacity:.95;}
+.num em,.intro h1 em,.paper h2 em{font-style:italic;}
+.photo-text h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4.6vw,4.6rem);line-height:.98;letter-spacing:-.02em;margin:0;max-width:17ch;text-wrap:balance;}
+.paper{background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.paper-in{padding:120px clamp(26px,4vw,64px) 140px;max-width:640px;}
+.paper p,.paper li{font-size:1.02rem;line-height:1.7;color:#2a2a28;}
+.paper p{margin:0 0 1.1em;}
+.paper p,.paper li,.intro p,.textme p{text-wrap:pretty;hyphens:none;}
+.paper h4,.outro h2,.next-link{text-wrap:balance;}
+.paper ul,.paper ol{padding-left:20px;margin:0 0 1.2em;}
+.paper li{margin-bottom:6px;}
+.paper h4{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.1;color:var(--forest);margin:34px 0 10px;}
+.paper strong{font-weight:600;}
+.paper .callout{border-left:1px solid var(--sage);padding:4px 0 4px 20px;margin:18px 0;color:var(--soft);font-size:.95rem;}
+.paper .warning{border-left:2px solid #b5615a;background:#FBF1EE;padding:16px 18px 6px 20px;margin:20px 0;border-radius:0 10px 10px 0;}
+.paper .warning,.paper .warning *{color:#6f2620;font-size:.95rem;}
+.paper .ed-link,.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 .9rem var(--sans);text-decoration:none;border-radius:99px;padding:14px 26px;border:1px solid var(--forest);color:var(--forest);transition:background .2s,color .2s;}
+.paper .ed-link:hover,.pill:hover{background:var(--forest);color:var(--paper);}
+.pill-dark{background:var(--forest);color:var(--paper);}
+.pill-dark:hover{background:var(--deep);}
+.pill-glass{color:#F6F1EA;border-color:rgba(246,241,234,.55);background:rgba(246,241,234,.08);backdrop-filter:blur(8px);}
+.pill-glass:hover{background:rgba(246,241,234,.2);color:#fff;}
+.video-embed{position:relative;padding-bottom:56.25%;height:0;margin:22px 0;border-radius:14px;overflow:hidden;background:#000;}
+.video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.next-link{position:relative;display:block;margin-top:44px;padding:20px 76px 20px 24px;background:var(--paper-2);border:1.5px solid var(--forest);border-radius:16px;box-shadow:0 2px 0 rgba(43,61,48,.18);text-decoration:none;color:var(--forest);font-family:var(--serif);font-size:1.5rem;line-height:1.15;cursor:pointer;transition:background .2s,color .2s,transform .2s,box-shadow .2s;}
+.next-link span{display:block;font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--forest);margin-bottom:6px;}
+.next-link::after{content:"\2192";position:absolute;right:20px;top:50%;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:var(--forest);color:var(--paper);font:400 1.2rem/40px var(--sans);text-align:center;transition:transform .2s,background .2s,color .2s;}
+.next-link:hover,.next-link:focus-visible{background:var(--forest);color:var(--paper);transform:translateY(-2px);box-shadow:0 8px 20px rgba(43,61,48,.22);}
+.next-link:hover span,.next-link:focus-visible span{color:var(--paper);}
+.next-link:hover::after,.next-link:focus-visible::after{background:var(--paper);color:var(--forest);transform:translateX(4px);}
+.next-link:active{transform:translateY(0);box-shadow:0 2px 0 rgba(43,61,48,.18);}
+.textme{margin-top:40px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:16px;}
+.textme p{font-family:var(--serif);font-style:italic;font-size:1.4rem !important;line-height:1.3 !important;color:var(--forest) !important;margin:0 !important;}
+/* intro + outro full bleed */
+.slide.full{grid-template-columns:1fr;}
+.slide.full .photo{position:absolute;inset:0;}
+.intro .photo-text{bottom:auto;top:50%;transform:translateY(-45%);}
+.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.7rem,7.4vw,7rem);line-height:.92;letter-spacing:-.03em;margin:0 0 26px;}
+.intro p{font-size:1.08rem;line-height:1.6;max-width:44ch;margin:0 0 34px;color:#F6F1EA;}
+.outro .paper{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);}
+.outro h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);line-height:.95;letter-spacing:-.02em;margin:0 0 22px;color:var(--ink);}
+.contact a{display:block;font-size:1.1rem;color:var(--forest);text-decoration:none;margin-bottom:6px;}
+.legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:.78rem !important;color:var(--soft) !important;line-height:1.6 !important;}
+.legal b{display:block;font-family:"Times New Roman",serif;font-weight:400;font-size:1.05rem;color:var(--ink);}
+/* progress + arrows */
+.progress{position:fixed;left:var(--edge);bottom:34px;z-index:25;display:flex;gap:6px;width:calc(52.5% - var(--edge)*2);}
+.progress a{flex:1;min-width:0;height:32px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#F6F1EA;font:500 .72rem var(--sans);letter-spacing:.04em;border:1px solid rgba(246,241,234,.45);border-radius:99px;background:rgba(20,28,22,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer;position:relative;transition:background .2s,border-color .2s,color .2s,transform .2s;}
+.progress a:hover,.progress a:focus-visible{background:rgba(246,241,234,.22);border-color:#F6F1EA;transform:translateY(-2px);outline:none;}
+.progress a.done{background:rgba(246,241,234,.16);border-color:rgba(246,241,234,.65);}
+.progress a.cur{background:#F6F1EA;border-color:#F6F1EA;color:var(--forest);}
+.progress a[data-tip]:hover::after,.progress a[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--paper);color:var(--ink);font:500 .78rem var(--sans);letter-spacing:0;padding:7px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none;}
+.progress a[data-tip]:first-child:hover::after,.progress a[data-tip]:first-child:focus-visible::after{left:0;transform:none;}
+.arrows{position:fixed;right:var(--edge);bottom:28px;z-index:25;display:flex;gap:10px;}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(43,61,48,.35);background:rgba(246,241,234,.85);backdrop-filter:blur(6px);color:var(--forest);font-size:1.1rem;cursor:pointer;}
+.arrows button:disabled{opacity:.35;cursor:default;}
+body.on-full .menu-btn{color:#F6F1EA;}
+body.on-full .arrows button{background:rgba(246,241,234,.12);border-color:rgba(246,241,234,.5);color:#F6F1EA;}
+body.on-outro .arrows button{background:rgba(246,241,234,.85);color:var(--forest);border-color:rgba(43,61,48,.35);}
+/* contents drawer */
+.drawer{position:fixed;inset:0;z-index:40;background:rgba(20,28,22,.55);opacity:0;visibility:hidden;transition:opacity .3s;}
+.drawer.open{opacity:1;visibility:visible;}
+.drawer-in{position:absolute;right:0;top:0;bottom:0;width:min(440px,100%);background:var(--paper);padding:28px 34px;overflow-y:auto;transform:translateX(30px);transition:transform .3s;}
+.drawer.open .drawer-in{transform:none;}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);}
+.drawer-head button{background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink);}
+.drawer ol{list-style:none;margin:0;padding:0;}
+.drawer li a{display:flex;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:1.3rem;line-height:1.15;}
+.drawer li a span{font-family:var(--sans);font-size:.7rem;color:var(--soft);min-width:22px;}
+.drawer li a.cur{color:var(--forest);}
+.drawer li a.cur span{color:var(--forest);}
+/* booklet */
+.top-r{display:flex;align-items:center;gap:26px;}
+.bk{position:fixed;inset:0;z-index:50;background:#2a332d;display:none;flex-direction:column;}
+.bk.open{display:flex;}
+.bk-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--edge);background:var(--deep);color:#F6F1EA;}
+.bk-head .lab{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;}
+.bk-head .acts{display:flex;align-items:center;gap:18px;}
+.bk-head button,.bk-head a{background:none;border:0;color:#F6F1EA;font:500 .85rem var(--sans);cursor:pointer;text-decoration:none;padding:6px 0;}
+.bk-head a.dl{border:1px solid rgba(246,241,234,.5);border-radius:99px;padding:9px 18px;}
+.bk-head a.dl:hover{background:rgba(246,241,234,.12);}
+.bk-head .x{font-size:1.6rem;line-height:1;padding:0 2px;}
+.bk iframe{flex:1;width:100%;border:0;background:#2a332d;}
+@media (max-width:560px){.bk-head .lab{display:none;}.bk-head .acts{gap:14px;}.bk-head a.dl{padding:8px 14px;}}
+/* mobile: photo band on top, page scrolls */
+@media (max-width:860px){
+  .slide{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);}
+  .slide .photo{height:46vh;min-height:300px;}
+  .photo-text{bottom:28px;}
+  .paper{overflow:visible;}
+  .paper-in{padding:34px 24px 130px;}
+  .slide.full .photo{position:absolute;height:auto;}
+  .outro .paper{position:relative;width:100%;min-height:100%;}
+  .outro .photo{display:none;}
+  .progress{display:none;}
+  .top{padding:18px 22px;}
+  .brand small{display:none;}
+  .menu-btn{color:#F6F1EA;}
+  body.on-outro .menu-btn{color:var(--ink);}
+  .arrows{display:none;}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;}.bg{transform:none!important;filter:none!important;}}
+.outro .paper{z-index:3;}
+@media (max-width:860px){.outro .paper-in{padding-top:96px;}}
+body.on-outro .menu-btn{color:var(--ink);}
+
+.paper .callout a{display:inline-block;padding:3px 0}.paper .callout b,.stage .callout b{color:var(--ink);font-weight:600}.callout>div+div{margin-top:12px}
+.paper .fine,.stage .fine{font-size:.88rem;color:var(--soft)}
+.team{display:flex;flex-wrap:wrap;gap:16px 34px;margin:0 0 32px}.who{display:flex;gap:14px;align-items:center;line-height:1.35}.who img{width:66px;height:66px;border-radius:50%;object-fit:cover;object-position:50% 12%;flex:none}
+.who b{display:block;font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.1}.who small{font-size:.8rem;opacity:.85}
+.outro .team{display:grid;gap:26px;margin:28px 0}.outro .who{align-items:flex-start}.outro .who img{width:104px;height:104px;border-radius:14px}.outro .who a{display:block;color:var(--forest);padding:4px 0;font-size:1rem;overflow-wrap:anywhere}.outro .who .pill{display:inline-flex;margin-top:8px;padding:11px 20px;color:var(--paper)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.warning b{display:block;margin-bottom:4px}
+.dates{list-style:none;padding:0!important}.dates li{border-top:1px solid var(--line);padding:14px 0 8px;margin:0}.dates b{display:block;font-family:var(--serif);font-weight:400;font-size:1.4rem;line-height:1.15;color:var(--forest)}.dates i{font-style:normal;font-weight:600;font-size:.9rem}.dates p{margin:4px 0 0}
+/* No see-through layers: shading is baked into shaded/ by bake.py, because dark overlays showed up pink on Sergio's Mac. */
+.pill-glass,.progress a,.arrows button{backdrop-filter:none;-webkit-backdrop-filter:none}.bg{will-change:auto}
+.pill-glass{background:#2B3D30}.pill-glass:hover{background:#3d5143}.progress a{background:#28322b;border-color:#8b9189}.progress a:hover,.progress a:focus-visible{background:#4a554d}.progress a.done{background:#4a554d;border-color:#b9beb5}
+body.on-full:not(.on-outro) .arrows button{background:#28322b;border-color:#8b9189}.drawer{background:none}.drawer-in{border-left:1px solid #cfcdc2}
+.res{columns:2;column-gap:24px}.drawer .dlk{margin:18px 0 0}.drawer .dlk a{font-weight:500}
+.progress a,.pill,.next-link{outline-offset:3px}
+@media(max-width:860px){.intro .photo-text{top:auto;bottom:34px;transform:none!important}.intro .team{gap:14px;margin-bottom:26px}.intro .who img{width:56px;height:56px}body.on-outro .brand{color:var(--ink)}.intro .pill{padding:13px 22px}
+body:not(.on-full) .top{background:var(--deep);padding-block:12px}body.on-outro .top{background:var(--paper);padding-block:12px}.outro .who{gap:16px}.outro .who img{width:84px;height:84px}.outro .who a:not(.pill){font-size:.92rem}}
+body:not(.on-full) .arrows button,body.on-outro .arrows button{background:var(--paper);opacity:1}body:not(.on-full) .arrows button:disabled{color:var(--line)}
+</style></head><body class="on-full">
+<header class="top"><a class="brand" href="#start">Sergio Armenta &amp; Kyle Hartman<small>Home buying guide</small></a><div class="top-r"><button class="menu-btn" id="menuBtn" aria-controls="drawer" aria-expanded="false">Stages <i></i></button></div></header>
+<main class="deck" id="deck"><section class="slide full intro" id="start" aria-label="Start"><div class="photo" style="--img:url(shaded/00.jpg)"><div class="bg"></div>
+<div class="photo-text"><h1><em>Your</em><br>home buying guide</h1><p>Fourteen stages, from our first conversation to keys in your hand. Go to the stage you are in, or text us any time.</p><div class="team"><div class="who"><img src="photos/sergio.jpg" alt="Sergio Armenta"><div><b>Sergio Armenta</b><small>(385) 442-6578</small></div></div><div class="who"><img src="photos/kyle.jpg" alt="Kyle Hartman"><div><b>Kyle Hartman</b><small>(801) 380-5112</small></div></div></div><a class="pill pill-glass" href="#about-you">Start at stage 1</a></div></div></section>
+<section class="slide" id="about-you" data-n="01" aria-label="Tell us about you"><div class="photo" style="--img:url(shaded/01.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Get ready</span><span class="num"><em>Stage</em> 01</span><h2>Tell us about you</h2></div></div><div class="paper"><div class="paper-in"><p>Before we meet, text us the basics so our time is about your plans and not a generic pitch.</p><ul><li>Where you want to live, and what you cannot live without</li><li>When you would like to move</li><li>The monthly payment that feels comfortable</li><li>Whether you have talked with a lender, and whether you need to sell a home first</li></ul><div class="textme"><p>Text us your answers and we will pick a time to meet.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#consultation"><span>Next</span>Book your buyer consultation</a></div></div></section>
+<section class="slide" id="consultation" data-n="02" aria-label="Book your buyer consultation"><div class="photo" style="--img:url(shaded/02.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Get ready</span><span class="num"><em>Stage</em> 02</span><h2>Book your buyer consultation</h2></div></div><div class="paper"><div class="paper-in"><p>A no-pressure conversation of about 30 minutes. We go over your goals, answer your questions and walk through how buying works in Utah County.</p><p><a class="ed-link" href="https://calendly.com/sergio-armenta-theperry/30min" target="_blank" rel="noopener">Pick a time on Sergio's calendar</a></p><div class="textme"><p>Or text us two times that work for you.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#buyer-agreement"><span>Next</span>Understand your buyer broker agreement</a></div></div></section>
+<section class="slide" id="buyer-agreement" data-n="03" aria-label="Understand your buyer broker agreement"><div class="photo" style="--img:url(shaded/03.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Get ready</span><span class="num"><em>Stage</em> 03</span><h2>Understand your buyer broker agreement</h2></div></div><div class="paper"><div class="paper-in"><p>Before we tour homes, you sign an agreement that names us as your exclusive agents for a set period. It spells out three things:</p><ul><li>How long we work together</li><li>How we are paid</li><li>What we owe you: honest advice, strong negotiation and loyalty to your interests, not the seller's</li></ul><div class="textme"><p>Questions? Text us before you sign anything.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#purchase-contract"><span>Next</span>Understand the purchase contract</a></div></div></section>
+<section class="slide" id="purchase-contract" data-n="04" aria-label="Understand the purchase contract"><div class="photo" style="--img:url(shaded/04.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Get ready</span><span class="num"><em>Stage</em> 04</span><h2>Understand the purchase contract</h2></div></div><div class="paper"><div class="paper-in"><p>The Real Estate Purchase Contract, or REPC, is what you sign to make an offer. We go through it section by section in plain language, with extra attention to:</p><ul><li>Which conditions protect you: due diligence, appraisal, financing, or the sale of your current home</li><li>How much earnest money you offer and when you could lose it</li><li>What stays with the home, including appliances, smart devices and an EV charger</li><li>When you get possession</li></ul><div class="textme"><p>Text us the section number and we will explain it.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#pre-approval"><span>Next</span>Get fully pre-approved</a></div></div></section>
+<section class="slide" id="pre-approval" data-n="05" aria-label="Get fully pre-approved"><div class="photo" style="--img:url(shaded/05.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Get ready</span><span class="num"><em>Stage</em> 05</span><h2>Get fully pre-approved</h2></div></div><div class="paper"><div class="paper-in"><p>Pre-qualified is an estimate. Pre-approved means a lender has checked your income, credit and assets. It makes your offer stronger and prevents surprises, so get the full letter before you shop.</p><div class="callout"><div>Preferred lender<br><b>Alli Bills</b><br>Intercap Lending, NMLS #305235<br><a href="tel:+18013613740">(801) 361-3740</a> &nbsp; <a href="mailto:alli@intercaplending.com">alli@intercaplending.com</a><br><a href="https://myloan.intercaplending.com/homehub/signup/alli@intercaplending.com?from_mobile_share=true" target="_blank" rel="noopener">Start your application</a></div></div><p class="fine">You are free to choose any lender or inspector. Comparing quotes is always a smart move.</p><div class="textme"><p>Once you are pre-approved, text us your lender's name and how many days they need to close.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#find-the-one"><span>Next</span>Find the one</a></div></div></section>
+<section class="slide" id="find-the-one" data-n="06" aria-label="Find the one"><div class="photo" style="--img:url(shaded/06.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Find your home</span><span class="num"><em>Stage</em> 06</span><h2>Find the one</h2></div></div><div class="paper"><div class="paper-in"><p>You are ready to tour. Three habits keep you safe:</p><ul><li>Stay inside your pre-approved range</li><li>Keep your credit quiet: no new accounts and no large purchases</li><li>Talk to us before you fall in love with an online listing. Photos rarely tell the whole story</li></ul><div class="textme"><p>See something you like? Text us right away so we can tour it.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#under-contract"><span>Next</span>You are under contract</a></div></div></section>
+<section class="slide" id="under-contract" data-n="07" aria-label="You are under contract"><div class="photo" style="--img:url(shaded/07.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Under contract</span><span class="num"><em>Stage</em> 07</span><h2>You are under contract</h2></div></div><div class="paper"><div class="paper-in"><p>Congratulations. Several things now happen at once, and we will guide you through each one:</p><ul><li>Your earnest money is due within 4 calendar days</li><li>The seller sends the Seller's Property Condition Disclosure (SPCD)</li><li>The title company sends the preliminary title report</li><li>Your due diligence clock is running, so book inspections today</li></ul><div class="textme"><p>Feeling overwhelmed? Text us and we will map out your next 30 days.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#deadlines"><span>Next</span>Five deadlines protect your money</a></div></div></section>
+<section class="slide" id="deadlines" aria-label="Five deadlines protect your money"><div class="photo" style="--img:url(shaded/07.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Deadlines</span><h2>Five deadlines protect your money</h2></div></div><div class="paper"><div class="paper-in"><p>Your contract sets the exact dates. Unless it says otherwise, each one ends at 5:00 p.m. Mountain Time. Due diligence, appraisal and financing deadlines do not move for weekends or holidays.</p><ul class="dates"><li><b>Earnest money</b><i>4 calendar days after acceptance</i><p>Deliver your deposit. If it is late, the seller may be able to cancel.</p></li><li><b>Inspections and research</b><i>Due diligence deadline</i><p>Cancel in writing by this date and your earnest money comes back.</p></li><li><b>Home value</b><i>Appraisal deadline</i><p>If the home appraises low, you can cancel by this date with a complete copy of the appraisal and get your earnest money back.</p></li><li><b>Your loan</b><i>Financing deadline</i><p>Cancel over loan terms before this date and the seller keeps the share set in your contract, or 50% if it was left blank. If the loan fails after it, the seller can keep the whole deposit.</p></li><li><b>Signing</b><i>Settlement deadline</i><p>Documents signed and funds delivered. Keys follow once the sale records, unless your contract says otherwise.</p></li></ul><p class="fine">These rules follow Utah's new purchase contract, required for new offers from January 1, 2027. Each protection applies only if its box is checked in Section 3, so we check those boxes together before you sign.</p><a class="next-link" href="#earnest-money"><span>Next</span>Deposit your earnest money</a></div></div></section>
+<section class="slide" id="earnest-money" data-n="08" aria-label="Deposit your earnest money"><div class="photo" style="--img:url(shaded/08.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Under contract</span><span class="num"><em>Stage</em> 08</span><h2>Deposit your earnest money</h2></div></div><div class="paper"><div class="paper-in"><p>Your deposit shows the seller you are serious, and it counts toward your purchase. It is due within 4 calendar days of acceptance. We will confirm who receives it and send instructions for the option you choose:</p><ul><li>Cashier's check from your bank</li><li>Wire transfer; your bank may charge a fee</li><li>Mobile deposit through the Earnnest app; fees may apply</li></ul><div class="warning"><b>Wire fraud is real</b><p>Call the title company at a number you find yourself, on its public website, and confirm the instructions before you send money. Never trust wire instructions or changes that arrive only by email or from someone who calls you. When in doubt, call us first.</p></div><div class="textme"><p>Text us a photo of your deposit confirmation for the file.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#inspections"><span>Next</span>Inspect and research</a></div></div></section>
+<section class="slide" id="inspections" data-n="09" aria-label="Inspect and research"><div class="photo" style="--img:url(shaded/09.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Under contract</span><span class="num"><em>Stage</em> 09</span><h2>Inspect and research</h2></div></div><div class="paper"><div class="paper-in"><p>This is your window to learn everything about the home before you are fully committed. Even with the seller's disclosure in hand, get your own inspection. A general inspection covers the structure, major systems and overall condition. Ask about these add-ons:</p><ul><li>Radon and mold</li><li>Meth</li><li>Pests and termites</li><li>Sewer scope</li></ul><div class="callout"><div>Home inspector<br><b>A1 Utah Home Inspector</b><br><a href="tel:+14357573363">(435) 757-3363</a> &nbsp; <a href="mailto:Office@A1UtahHomeInspector.com">Office@A1UtahHomeInspector.com</a><br><a href="https://a1utahhomeinspector.com" target="_blank" rel="noopener">Visit website</a></div><div>Home inspector<br><b>Pillar To Post, The Jared Fenn Team</b><br><a href="tel:+18013189909">(801) 318-9909</a> &nbsp; <a href="mailto:jaredfennteam@pillartopost.com">jaredfennteam@pillartopost.com</a><br><a href="https://jaredfennteam.pillartopost.com" target="_blank" rel="noopener">Visit website</a></div></div><p class="fine">You are free to choose any lender or inspector. Comparing quotes is always a smart move.</p><h4>Look into the neighborhood</h4><ul class="res"><li><a href="https://www.crimemapping.com" target="_blank" rel="noopener">Crime map</a></li><li><a href="https://www.nsopw.gov/" target="_blank" rel="noopener">Sex offender registry</a></li><li><a href="https://msc.fema.gov/portal/home" target="_blank" rel="noopener">FEMA flood maps</a></li><li><a href="https://www.utahcounty.gov/dept/assessor/" target="_blank" rel="noopener">Utah County property assessor</a></li><li><a href="https://www.niche.com/k-12/search/best-school-districts/s/utah/" target="_blank" rel="noopener">School ratings</a></li><li><a href="https://air.utah.gov" target="_blank" rel="noopener">Air quality</a></li></ul><div class="textme"><p>Text us the inspection date and time so we can plan the report review.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#disclosures"><span>Next</span>Review your documents</a></div></div></section>
+<section class="slide" id="disclosures" data-n="10" aria-label="Review your documents"><div class="photo" style="--img:url(shaded/10.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Under contract</span><span class="num"><em>Stage</em> 10</span><h2>Review your documents</h2></div></div><div class="paper"><div class="paper-in"><p>Read these before your due diligence deadline:</p><ul><li>Seller's disclosure (SPCD): sign and initial to show you received it. Signing does not mean you accept the home's condition</li><li>HOA documents and CC&amp;Rs, if there are any: look at fees, rules, restrictions and reserves</li><li>Preliminary title report: check the owner, plat map, liens and easements, then reply to the title company that you received it</li></ul><div class="textme"><p>Something unclear? Text us a photo and we will talk it through.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#appraisal"><span>Next</span>Wait for the appraisal</a></div></div></section>
+<section class="slide" id="appraisal" data-n="11" aria-label="Wait for the appraisal"><div class="photo" style="--img:url(shaded/11.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Under contract</span><span class="num"><em>Stage</em> 11</span><h2>Wait for the appraisal</h2></div></div><div class="paper"><div class="paper-in"><p>Your lender orders the appraisal, and it usually takes one to two weeks. The appraiser compares the home with recent nearby sales. You do not need to be there.</p><ul><li>At or above your price: nothing changes and we keep going</li><li>Below your price: we can negotiate, you can cover the difference, or you may be able to cancel by the appraisal deadline</li></ul><div class="textme"><p>Text us the day the appraisal is ordered so we can all watch for it.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#clear-to-close"><span>Next</span>Clear to close</a></div></div></section>
+<section class="slide" id="clear-to-close" data-n="12" aria-label="Clear to close"><div class="photo" style="--img:url(shaded/12.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Under contract</span><span class="num"><em>Stage</em> 12</span><h2>Clear to close</h2></div></div><div class="paper"><div class="paper-in"><p>These are the words we are waiting for: the underwriter has approved your loan. Next, you review the Closing Disclosure against your Loan Estimate and flag anything different. By federal rule, you receive it at least three business days before closing. Then set up your utilities:</p><ul><li>Electricity: Rocky Mountain Power, (888) 221-7070. Provo, Lehi, Springville, Spanish Fork, Payson and some other cities run their own power, so we will confirm yours</li><li>Gas: Enbridge Gas, (800) 323-5517</li><li>Water, sewer and trash: usually your city</li><li>Internet and security: schedule installation for after you have possession</li></ul><div class="warning"><b>Keep your finances still</b><p>Until you close, make no large purchases, open no new credit and do not change jobs. Any of these can still stop your loan.</p></div><div class="textme"><p>Questions about a purchase? Text us before you make it.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#walkthrough"><span>Next</span>Do the final walkthrough</a></div></div></section>
+<section class="slide" id="walkthrough" data-n="13" aria-label="Do the final walkthrough"><div class="photo" style="--img:url(shaded/13.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Under contract</span><span class="num"><em>Stage</em> 13</span><h2>Do the final walkthrough</h2></div></div><div class="paper"><div class="paper-in"><p>Within the 7 days before settlement, we walk the home to confirm it is as promised. This is a confirmation, not a second inspection. Bring your inspection report and check that:</p><ul><li>Agreed repairs are finished</li><li>Everything that should stay is still there</li><li>The home is clean and has no new damage</li><li>Appliances, faucets, toilets and the garage door work</li></ul><div class="textme"><p>If something looks off, tell us on the spot. Do not wait for closing day.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#closing-day"><span>Next</span>Close and get your keys</a></div></div></section>
+<section class="slide" id="closing-day" data-n="14" aria-label="Close and get your keys"><div class="photo" style="--img:url(shaded/14.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Under contract</span><span class="num"><em>Stage</em> 14</span><h2>Close and get your keys</h2></div></div><div class="paper"><div class="paper-in"><p>Plan for one to two hours of signing. The title company explains each document. Bring a government-issued photo ID and your wire confirmation. If your contract says possession is upon recording, you get the keys after the county records the deed. Sign on a Friday afternoon and that may be Monday.</p><ul><li>Update your address with the driver license division, banks, insurance, employer and subscriptions</li><li>Change the locks and garage codes</li><li>Save your closing documents for tax time</li></ul><div class="textme"><p>Keys in hand? Send us a photo. It is the best text of the year.</p><div class="btns"><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#text-agent"><span>Next</span>Any question, any stage</a></div></div></section>
+<section class="slide full outro" id="text-agent" aria-label="Any question, any stage"><div class="photo" style="--img:url(shaded/15.jpg)"><div class="bg"></div></div><div class="paper"><div class="paper-in"><span class="chap" style="color:var(--soft);border-color:var(--line)">Always available</span><h2><em>Text</em> is the fastest.</h2><p>Any question, any stage.</p><div class="team"><div class="who"><img src="photos/sergio.jpg" alt="Sergio Armenta"><div><b>Sergio Armenta</b><small>Real estate agent</small><a href="tel:+13854426578">(385) 442-6578</a><a href="mailto:sergio.armenta@theperry.group">sergio.armenta@theperry.group</a><a class="pill pill-dark" href="sms:+13854426578">Text Sergio</a></div></div><div class="who"><img src="photos/kyle.jpg" alt="Kyle Hartman"><div><b>Kyle Hartman</b><small>Real estate agent</small><a href="tel:+18013805112">(801) 380-5112</a><a href="mailto:kyle.hartman@theperry.group">kyle.hartman@theperry.group</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div></div><div class="legal"><b>The Perry Group | Real Broker, LLC</b>Every transaction is different. This guide is general information, not legal, tax or lending advice.</div></div></div></section></main>
+<nav class="progress" id="progress" aria-label="Stage progress"></nav><div class="arrows"><button id="prev" aria-label="Previous stage">&#8593;</button><button id="next" aria-label="Next stage">&#8595;</button></div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-in"><div class="drawer-head"><span>Stages</span><button id="closeBtn" aria-label="Close">&times;</button></div><ol><li><a href="#about-you"><span>01</span>Tell us about you</a></li><li><a href="#consultation"><span>02</span>Book your buyer consultation</a></li><li><a href="#buyer-agreement"><span>03</span>Understand your buyer broker agreement</a></li><li><a href="#purchase-contract"><span>04</span>Understand the purchase contract</a></li><li><a href="#pre-approval"><span>05</span>Get fully pre-approved</a></li><li><a href="#find-the-one"><span>06</span>Find the one</a></li><li><a href="#under-contract"><span>07</span>You are under contract</a></li><li><a href="#earnest-money"><span>08</span>Deposit your earnest money</a></li><li><a href="#inspections"><span>09</span>Inspect and research</a></li><li><a href="#disclosures"><span>10</span>Review your documents</a></li><li><a href="#appraisal"><span>11</span>Wait for the appraisal</a></li><li><a href="#clear-to-close"><span>12</span>Clear to close</a></li><li><a href="#walkthrough"><span>13</span>Do the final walkthrough</a></li><li><a href="#closing-day"><span>14</span>Close and get your keys</a></li></ol><p class="dlk"><a href="#deadlines">Contract deadlines</a><br><br><a href="Home-Buying-Guide.pdf" target="_blank" rel="noopener">Download the booklet (PDF)</a></p></div></div>
+<script>(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var stages=slides.filter(function(s){return s.dataset.n;});
+  var prog=document.getElementById('progress');
+  stages.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.n;var h=s.querySelector('h2');if(h){a.setAttribute('data-tip',h.textContent);a.setAttribute('aria-label','Stage '+s.dataset.n+', '+h.textContent);}prog.appendChild(a);});
+  var bars=[].slice.call(prog.children);
+  var links=[].slice.call(document.querySelectorAll('.drawer li a'));
+  var cur=-1;
+  function go(i,push){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    if(i===cur)return;
+    document.body.classList.toggle('back',i<cur);
+    if(cur>-1){var old=slides[cur];old.classList.remove('on');old.classList.add('leave');setTimeout(function(){old.classList.remove('leave');},1000);}
+    cur=i;var s=slides[i];var pt=s.querySelector('.photo-text');if(pt)pt.style.opacity='';void s.offsetWidth;s.classList.add('on');
+    var p=s.querySelector('.paper');if(p)p.scrollTop=0;s.scrollTop=0;
+    var si=stages.indexOf(s);
+    bars.forEach(function(b,k){b.classList.toggle('cur',k===si);b.classList.toggle('done',(si>-1&&k<si)||s.id==='text-agent');});
+    links.forEach(function(l,k){l.classList.toggle('cur',k===si);});
+    document.body.classList.toggle('on-full',s.classList.contains('full'));
+    document.body.classList.toggle('on-outro',s.id==='text-agent');
+    document.getElementById('prev').disabled=i===0;
+    document.getElementById('next').disabled=i===slides.length-1;
+    prep(i);if(i+1<slides.length)setTimeout(function(){prep(i+1);},1500);
+    var h=i===0?location.pathname:'#'+s.id;
+    if(push!==false)try{history.replaceState(null,'',h);}catch(e){}
+  }
+  function fromHash(){var id=decodeURIComponent(location.hash.slice(1));var k=slides.findIndex(function(s){return s.id===id;});go(k<0?0:k,false);}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var k=slides.findIndex(function(s){return '#'+s.id===a.getAttribute('href');});
+    if(k>-1){e.preventDefault();closeD();if(k===cur+1)next();else go(k);}
+  });
+  window.addEventListener('hashchange',fromHash);
+  document.getElementById('prev').onclick=function(){go(cur-1);};
+  var CLIPS={"0": "shaded/00.mp4", "1": "shaded/01.mp4", "2": "shaded/02.mp4", "3": "shaded/03.mp4", "4": "shaded/04.mp4", "5": "shaded/05.mp4", "6": "shaded/06.mp4", "8": "shaded/07.mp4", "9": "shaded/08.mp4", "10": "shaded/09.mp4", "11": "shaded/10.mp4", "12": "shaded/11.mp4", "13": "shaded/12.mp4", "14": "shaded/13.mp4", "15": "shaded/14.mp4"};
+  var busy=false,CACHE={};
+  function prep(i){var src=CLIPS[i];if(!src)return null;if(CACHE[i])return CACHE[i];var v=document.createElement('video');v.className='clip';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=src;try{v.load();}catch(e){}CACHE[i]=v;return v;}
+  function next(){
+    if(busy)return;
+    var src=CLIPS[cur];
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!src||reduce){go(cur+1);return;}
+    var ph=slides[cur].querySelector('.photo');
+    var v=prep(cur);delete CACHE[cur];
+    ph.insertBefore(v,ph.querySelector('.photo-text'));
+    busy=true;var done=false;
+    function fin(){if(done)return;done=true;busy=false;go(cur+1);setTimeout(function(){v.remove();},1200);}
+    slides[cur].querySelector('.photo-text').style.opacity='0';
+    v.classList.add('noz');v.onloadedmetadata=function(){v.playbackRate=Math.min(4,Math.max(1,v.duration/3));};
+    v.play().then(function(){v.classList.add('play');}).catch(fin);
+    v.onended=fin;v.onerror=fin;setTimeout(fin,7000);
+  }
+  document.getElementById('next').onclick=next;
+  document.addEventListener('keydown',function(e){
+    
+    if(e.key==='ArrowRight'||e.key==='PageDown')next();
+    if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);
+    if(e.key==='Escape'){closeD();}
+  });
+  var tx=null,ty=null;
+  document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)(dx<0?next():go(cur-1));tx=null;},{passive:true});
+  var d=document.getElementById('drawer'),mb=document.getElementById('menuBtn');
+  function openD(){d.classList.add('open');d.setAttribute('aria-hidden','false');mb.setAttribute('aria-expanded','true');}
+  function closeD(){d.classList.remove('open');d.setAttribute('aria-hidden','true');mb.setAttribute('aria-expanded','false');}
+  mb.onclick=openD;document.getElementById('closeBtn').onclick=closeD;d.onclick=function(e){if(e.target===d)closeD();};
+  fromHash();
+})();
+</script></body></html>
