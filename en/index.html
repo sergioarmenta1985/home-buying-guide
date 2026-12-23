@@ -148,14 +148,13 @@ body.on-outro .menu-btn{color:var(--ink);}
 .btns{display:flex;flex-wrap:wrap;gap:10px}.warning b{display:block;margin-bottom:4px}
 .dates{list-style:none;padding:0!important}.dates li{border-top:1px solid var(--line);padding:14px 0 8px;margin:0}.dates b{display:block;font-family:var(--serif);font-weight:400;font-size:1.4rem;line-height:1.15;color:var(--forest)}.dates i{font-style:normal;font-weight:600;font-size:.9rem}.dates p{margin:4px 0 0}
 /* No see-through layers: shading is baked into shaded/ by bake.py, because dark overlays showed up pink on Sergio's Mac. */
-.pill-glass,.progress a,.arrows button{backdrop-filter:none;-webkit-backdrop-filter:none}.bg{will-change:auto}
-.pill-glass{background:#2B3D30}.pill-glass:hover{background:#3d5143}.progress a{background:#28322b;border-color:#8b9189}.progress a:hover,.progress a:focus-visible{background:#4a554d}.progress a.done{background:#4a554d;border-color:#b9beb5}
-body.on-full:not(.on-outro) .arrows button{background:#28322b;border-color:#8b9189}.drawer{background:none}.drawer-in{border-left:1px solid #cfcdc2}
+.pill-glass,.progress a{backdrop-filter:none;-webkit-backdrop-filter:none}.bg{will-change:auto}
+.pill-glass{background:#2B3D30}.pill-glass:hover{background:#3d5143}.progress a{background:#28322b;border-color:#8b9189}.progress a:hover,.progress a:focus-visible{background:#4a554d}.progress a.done{background:#4a554d;border-color:#b9beb5}.progress a.cur,.progress a.cur:hover,.progress a.cur:focus-visible{background:#F6F1EA;border-color:#F6F1EA}
+.drawer{background:none}.drawer-in{border-left:1px solid #cfcdc2}
 .res{columns:2;column-gap:24px}.drawer .dlk{margin:18px 0 0}.drawer .dlk a{font-weight:500}
 .progress a,.pill,.next-link{outline-offset:3px}
 @media(max-width:860px){.intro .photo-text{top:auto;bottom:34px;transform:none!important}.intro .team{gap:14px;margin-bottom:26px}.intro .who img{width:56px;height:56px}body.on-outro .brand{color:var(--ink)}.intro .pill{padding:13px 22px}
 body:not(.on-full) .top{background:var(--deep);padding-block:12px}body.on-outro .top{background:var(--paper);padding-block:12px}.outro .who{gap:16px}.outro .who img{width:84px;height:84px}.outro .who a:not(.pill){font-size:.92rem}}
-body:not(.on-full) .arrows button,body.on-outro .arrows button{background:var(--paper);opacity:1}body:not(.on-full) .arrows button:disabled{color:var(--line)}
 </style></head><body class="on-full">
 <header class="top"><a class="brand" href="#start">Sergio Armenta &amp; Kyle Hartman<small>Home buying guide</small></a><div class="top-r"><button class="menu-btn" id="menuBtn" aria-controls="drawer" aria-expanded="false">Stages <i></i></button></div></header>
 <main class="deck" id="deck"><section class="slide full intro" id="start" aria-label="Start"><div class="photo" style="--img:url(shaded/00.jpg)"><div class="bg"></div>
@@ -176,7 +175,7 @@ body:not(.on-full) .arrows button,body.on-outro .arrows button{background:var(--
 <section class="slide" id="walkthrough" data-n="13" aria-label="Do the final walkthrough"><div class="photo" style="--img:url(shaded/13.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Under contract</span><span class="num"><em>Stage</em> 13</span><h2>Do the final walkthrough</h2></div></div><div class="paper"><div class="paper-in"><p>Within the 7 days before settlement, we walk the home to confirm it is as promised. This is a confirmation, not a second inspection. Bring your inspection report and check that:</p><ul><li>Agreed repairs are finished</li><li>Everything that should stay is still there</li><li>The home is clean and has no new damage</li><li>Appliances, faucets, toilets and the garage door work</li></ul><div class="textme"><p>If something looks off, tell us on the spot. Do not wait for closing day.</p><div class="btns"><a class="pill pill-dark" href="sms:+18016687447">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#closing-day"><span>Next</span>Close and get your keys</a></div></div></section>
 <section class="slide" id="closing-day" data-n="14" aria-label="Close and get your keys"><div class="photo" style="--img:url(shaded/14.jpg)"><div class="bg"></div><div class="photo-text"><span class="chap">Under contract</span><span class="num"><em>Stage</em> 14</span><h2>Close and get your keys</h2></div></div><div class="paper"><div class="paper-in"><p>Plan for one to two hours of signing. The title company explains each document. Bring a government-issued photo ID and your wire confirmation. If your contract says possession is upon recording, you get the keys after the county records the deed. Sign on a Friday afternoon and that may be Monday.</p><ul><li>Update your address with the driver license division, banks, insurance, employer and subscriptions</li><li>Change the locks and garage codes</li><li>Save your closing documents for tax time</li></ul><div class="textme"><p>Keys in hand? Send us a photo. It is the best text of the year.</p><div class="btns"><a class="pill pill-dark" href="sms:+18016687447">Text Sergio</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div><a class="next-link" href="#text-agent"><span>Next</span>Any question, any stage</a></div></div></section>
 <section class="slide full outro" id="text-agent" aria-label="Any question, any stage"><div class="photo" style="--img:url(shaded/15.jpg)"><div class="bg"></div></div><div class="paper"><div class="paper-in"><span class="chap" style="color:var(--soft);border-color:var(--line)">Always available</span><h2><em>Text</em> is the fastest.</h2><p>Any question, any stage.</p><div class="team"><div class="who"><img src="photos/sergio.jpg" alt="Sergio Armenta"><div><b>Sergio Armenta</b><small>Real estate agent</small><a href="tel:+18016687447">(801) 668-7447</a><a href="mailto:sergio.armenta@theperry.group">sergio.armenta@theperry.group</a><a class="pill pill-dark" href="sms:+18016687447">Text Sergio</a></div></div><div class="who"><img src="photos/kyle.jpg" alt="Kyle Hartman"><div><b>Kyle Hartman</b><small>Real estate agent</small><a href="tel:+18013805112">(801) 380-5112</a><a href="mailto:kyle.hartman@theperry.group">kyle.hartman@theperry.group</a><a class="pill pill-dark" href="sms:+18013805112">Text Kyle</a></div></div></div><div class="legal"><b>The Perry Group | Real Broker, LLC</b>Every transaction is different. This guide is general information, not legal, tax or lending advice.</div></div></div></section></main>
-<nav class="progress" id="progress" aria-label="Stage progress"></nav><div class="arrows"><button id="prev" aria-label="Previous stage">&#8593;</button><button id="next" aria-label="Next stage">&#8595;</button></div>
+<nav class="progress" id="progress" aria-label="Stage progress"></nav>
 <div class="drawer" id="drawer" aria-hidden="true"><div class="drawer-in"><div class="drawer-head"><span>Stages</span><button id="closeBtn" aria-label="Close">&times;</button></div><ol><li><a href="#about-you"><span>01</span>Tell us about you</a></li><li><a href="#consultation"><span>02</span>Book your buyer consultation</a></li><li><a href="#buyer-agreement"><span>03</span>Understand your buyer broker agreement</a></li><li><a href="#purchase-contract"><span>04</span>Understand the purchase contract</a></li><li><a href="#pre-approval"><span>05</span>Get fully pre-approved</a></li><li><a href="#find-the-one"><span>06</span>Find the one</a></li><li><a href="#under-contract"><span>07</span>You are under contract</a></li><li><a href="#earnest-money"><span>08</span>Deposit your earnest money</a></li><li><a href="#inspections"><span>09</span>Inspect and research</a></li><li><a href="#disclosures"><span>10</span>Review your documents</a></li><li><a href="#appraisal"><span>11</span>Wait for the appraisal</a></li><li><a href="#clear-to-close"><span>12</span>Clear to close</a></li><li><a href="#walkthrough"><span>13</span>Do the final walkthrough</a></li><li><a href="#closing-day"><span>14</span>Close and get your keys</a></li></ol><p class="dlk"><a href="#deadlines">Contract deadlines</a><br><br><a href="Home-Buying-Guide.pdf" target="_blank" rel="noopener">Download the booklet (PDF)</a></p></div></div>
 <script>(function(){
   var slides=[].slice.call(document.querySelectorAll('.slide'));
@@ -198,8 +197,8 @@ body:not(.on-full) .arrows button,body.on-outro .arrows button{background:var(--
     links.forEach(function(l,k){l.classList.toggle('cur',k===si);});
     document.body.classList.toggle('on-full',s.classList.contains('full'));
     document.body.classList.toggle('on-outro',s.id==='text-agent');
-    document.getElementById('prev').disabled=i===0;
-    document.getElementById('next').disabled=i===slides.length-1;
+    
+    
     prep(i);if(i+1<slides.length)setTimeout(function(){prep(i+1);},1500);
     var h=i===0?location.pathname:'#'+s.id;
     if(push!==false)try{history.replaceState(null,'',h);}catch(e){}
@@ -211,7 +210,7 @@ body:not(.on-full) .arrows button,body.on-outro .arrows button{background:var(--
     if(k>-1){e.preventDefault();closeD();if(k===cur+1)next();else go(k);}
   });
   window.addEventListener('hashchange',fromHash);
-  document.getElementById('prev').onclick=function(){go(cur-1);};
+  
   var CLIPS={"0": "shaded/00.mp4", "1": "shaded/01.mp4", "2": "shaded/02.mp4", "3": "shaded/03.mp4", "4": "shaded/04.mp4", "5": "shaded/05.mp4", "6": "shaded/06.mp4", "8": "shaded/07.mp4", "9": "shaded/08.mp4", "10": "shaded/09.mp4", "11": "shaded/10.mp4", "12": "shaded/11.mp4", "13": "shaded/12.mp4", "14": "shaded/13.mp4", "15": "shaded/14.mp4"};
   var busy=false,CACHE={};
   function prep(i){var src=CLIPS[i];if(!src)return null;if(CACHE[i])return CACHE[i];var v=document.createElement('video');v.className='clip';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.src=src;try{v.load();}catch(e){}CACHE[i]=v;return v;}
@@ -230,7 +229,7 @@ body:not(.on-full) .arrows button,body.on-outro .arrows button{background:var(--
     v.play().then(function(){v.classList.add('play');}).catch(fin);
     v.onended=fin;v.onerror=fin;setTimeout(fin,7000);
   }
-  document.getElementById('next').onclick=next;
+  
   document.addEventListener('keydown',function(e){
     
     if(e.key==='ArrowRight'||e.key==='PageDown')next();
